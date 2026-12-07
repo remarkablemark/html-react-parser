@@ -89,7 +89,7 @@
     "eslint-plugin-tsdoc": "0.5.4",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "preact": "11.2.0",
     "publint": "0.3.25",
     "react": "19.3.1",
