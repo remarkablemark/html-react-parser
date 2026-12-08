@@ -1,138 +1,126 @@
 # Changelog
 
-## [6.1.10](https://github.com/remarkablemark/html-react-parser/compare/v6.1.9...v6.1.10) (2026-11-17)
+## [6.1.11](https://github.com/remarkablemark/html-react-parser/compare/v6.1.10...v6.1.11) (2026-12-08)
 
+### Bug Fixes
+
+- **types:** make default export callable in ESM with NodeNext ([#2514](https://github.com/remarkablemark/html-react-parser/issues/2514)) ([7447d61](https://github.com/remarkablemark/html-react-parser/commit/7447d610aa27b5b6be76b6a54377117ddfc446ae)), closes [#2001](https://github.com/remarkablemark/html-react-parser/issues/2001)
+
+## [6.1.10](https://github.com/remarkablemark/html-react-parser/compare/v6.1.9...v6.1.10) (2026-11-17)
 
 ### Documentation
 
-* **readme:** replace broken example link ([ce38641](https://github.com/remarkablemark/html-react-parser/commit/ce38641d01fd06166fa26379aff749436a78169c))
+- **readme:** replace broken example link ([ce38641](https://github.com/remarkablemark/html-react-parser/commit/ce38641d01fd06166fa26379aff749436a78169c))
 
 ## [6.1.9](https://github.com/remarkablemark/html-react-parser/compare/v6.1.8...v6.1.9) (2026-10-20)
 
-
 ### Bug Fixes
 
-* convert case-insensitive style attributes ([6d72dba](https://github.com/remarkablemark/html-react-parser/commit/6d72dba8b3e5bf2333b52c81c86e7a4588fc48d2))
+- convert case-insensitive style attributes ([6d72dba](https://github.com/remarkablemark/html-react-parser/commit/6d72dba8b3e5bf2333b52c81c86e7a4588fc48d2))
 
 ## [6.1.8](https://github.com/remarkablemark/html-react-parser/compare/v6.1.7...v6.1.8) (2026-09-17)
 
-
 ### Bug Fixes
 
-* restore instanceof Text and Comment in replace callback ([#2406](https://github.com/remarkablemark/html-react-parser/issues/2406)) ([e16b187](https://github.com/remarkablemark/html-react-parser/commit/e16b18709d3c4adeab636af75272767219bd9c1c)), closes [#2256](https://github.com/remarkablemark/html-react-parser/issues/2256)
+- restore instanceof Text and Comment in replace callback ([#2406](https://github.com/remarkablemark/html-react-parser/issues/2406)) ([e16b187](https://github.com/remarkablemark/html-react-parser/commit/e16b18709d3c4adeab636af75272767219bd9c1c)), closes [#2256](https://github.com/remarkablemark/html-react-parser/issues/2256)
 
 ## [6.1.7](https://github.com/remarkablemark/html-react-parser/compare/v6.1.6...v6.1.7) (2026-08-13)
 
-
 ### Bug Fixes
 
-* bump html-dom-parser@8.0.2 so require does not throw ERR_REQUIRE_ESM_RACE_CONDITION ([#2369](https://github.com/remarkablemark/html-react-parser/issues/2369)) ([d01b8e2](https://github.com/remarkablemark/html-react-parser/commit/d01b8e2bfb6b63d985c6b44241606c1d94799dfc))
+- bump html-dom-parser@8.0.2 so require does not throw ERR_REQUIRE_ESM_RACE_CONDITION ([#2369](https://github.com/remarkablemark/html-react-parser/issues/2369)) ([d01b8e2](https://github.com/remarkablemark/html-react-parser/commit/d01b8e2bfb6b63d985c6b44241606c1d94799dfc))
 
 ## [6.1.6](https://github.com/remarkablemark/html-react-parser/compare/v6.1.5...v6.1.6) (2026-08-13)
 
-
 ### Build System
 
-* **deps:** bump html-dom-parser from 8.0.0 to 8.0.1 ([#2366](https://github.com/remarkablemark/html-react-parser/issues/2366)) ([2debc5b](https://github.com/remarkablemark/html-react-parser/commit/2debc5b1042c61a443ca12ffa7165efbafb96fa4))
+- **deps:** bump html-dom-parser from 8.0.0 to 8.0.1 ([#2366](https://github.com/remarkablemark/html-react-parser/issues/2366)) ([2debc5b](https://github.com/remarkablemark/html-react-parser/commit/2debc5b1042c61a443ca12ffa7165efbafb96fa4))
 
 ## [6.1.5](https://github.com/remarkablemark/html-react-parser/compare/v6.1.4...v6.1.5) (2026-07-17)
 
-
 ### Build System
 
-* **deps:** bump style-to-js from 2.0.1 to 2.0.2 ([#2312](https://github.com/remarkablemark/html-react-parser/issues/2312)) ([db347ab](https://github.com/remarkablemark/html-react-parser/commit/db347abb9f65a712829ffa508fa6ea04d605fcda))
+- **deps:** bump style-to-js from 2.0.1 to 2.0.2 ([#2312](https://github.com/remarkablemark/html-react-parser/issues/2312)) ([db347ab](https://github.com/remarkablemark/html-react-parser/commit/db347abb9f65a712829ffa508fa6ea04d605fcda))
 
 ## [6.1.4](https://github.com/remarkablemark/html-react-parser/compare/v6.1.3...v6.1.4) (2026-07-03)
 
-
 ### Build System
 
-* **deps:** bump style-to-js from 2.0.0 to 2.0.1 ([#2292](https://github.com/remarkablemark/html-react-parser/issues/2292)) ([cf7bf0f](https://github.com/remarkablemark/html-react-parser/commit/cf7bf0f4e26f36fd8051075a9ec08c618af492bb))
+- **deps:** bump style-to-js from 2.0.0 to 2.0.1 ([#2292](https://github.com/remarkablemark/html-react-parser/issues/2292)) ([cf7bf0f](https://github.com/remarkablemark/html-react-parser/commit/cf7bf0f4e26f36fd8051075a9ec08c618af492bb))
 
 ## [6.1.3](https://github.com/remarkablemark/html-react-parser/compare/v6.1.2...v6.1.3) (2026-05-31)
 
-
 ### Build System
 
-* **deps:** bump html-dom-parser from 7.1.0 to 8.0.0 ([#2261](https://github.com/remarkablemark/html-react-parser/issues/2261)) ([6cec8ca](https://github.com/remarkablemark/html-react-parser/commit/6cec8caa01ecc9a1b232daae1ba1bdd70695da1d))
+- **deps:** bump html-dom-parser from 7.1.0 to 8.0.0 ([#2261](https://github.com/remarkablemark/html-react-parser/issues/2261)) ([6cec8ca](https://github.com/remarkablemark/html-react-parser/commit/6cec8caa01ecc9a1b232daae1ba1bdd70695da1d))
 
 ## [6.1.2](https://github.com/remarkablemark/html-react-parser/compare/v6.1.1...v6.1.2) (2026-05-22)
 
-
 ### Build System
 
-* **deps:** bump style-to-js from 1.1.21 to 2.0.0 ([#2257](https://github.com/remarkablemark/html-react-parser/issues/2257)) ([c55e094](https://github.com/remarkablemark/html-react-parser/commit/c55e094ed813d6107890fbad1e4cafd9b2b32215))
+- **deps:** bump style-to-js from 1.1.21 to 2.0.0 ([#2257](https://github.com/remarkablemark/html-react-parser/issues/2257)) ([c55e094](https://github.com/remarkablemark/html-react-parser/commit/c55e094ed813d6107890fbad1e4cafd9b2b32215))
 
 ## [6.1.1](https://github.com/remarkablemark/html-react-parser/compare/v6.1.0...v6.1.1) (2026-05-16)
 
-
 ### Bug Fixes
 
-* normalize exported DOM element class ([fe88b54](https://github.com/remarkablemark/html-react-parser/commit/fe88b541c4efe94cfcb602d9a882186832d8cc4b))
+- normalize exported DOM element class ([fe88b54](https://github.com/remarkablemark/html-react-parser/commit/fe88b541c4efe94cfcb602d9a882186832d8cc4b))
 
 ## [6.1.0](https://github.com/remarkablemark/html-react-parser/compare/v6.0.1...v6.1.0) (2026-05-05)
 
-
 ### Features
 
-* **options:** add CSP support with `trustedTypePolicy` ([#2220](https://github.com/remarkablemark/html-react-parser/issues/2220)) ([0fd3aa0](https://github.com/remarkablemark/html-react-parser/commit/0fd3aa0ec8e58224349e9de010c9f100028800ac))
+- **options:** add CSP support with `trustedTypePolicy` ([#2220](https://github.com/remarkablemark/html-react-parser/issues/2220)) ([0fd3aa0](https://github.com/remarkablemark/html-react-parser/commit/0fd3aa0ec8e58224349e9de010c9f100028800ac))
 
 ## [6.0.1](https://github.com/remarkablemark/html-react-parser/compare/v6.0.0...v6.0.1) (2026-04-08)
 
-
 ### Build System
 
-* **deps:** bump html-dom-parser from 7.0.0 to 7.0.1 ([#2189](https://github.com/remarkablemark/html-react-parser/issues/2189)) ([c1f9856](https://github.com/remarkablemark/html-react-parser/commit/c1f9856f9831ac92971ef87a4cf375ee126535ce))
+- **deps:** bump html-dom-parser from 7.0.0 to 7.0.1 ([#2189](https://github.com/remarkablemark/html-react-parser/issues/2189)) ([c1f9856](https://github.com/remarkablemark/html-react-parser/commit/c1f9856f9831ac92971ef87a4cf375ee126535ce))
 
 ## [6.0.0](https://github.com/remarkablemark/html-react-parser/compare/v5.2.17...v6.0.0) (2026-04-02)
 
-
 ### ⚠ BREAKING CHANGES
 
-* **deps:** bump html-dom-parser from 5.1.8 to 7.0.0
-* **deps:** bump domhandler from 5.0.3 to 6.0.1
-* **tsconfig:** change build target from `es5` to `es2016`
+- **deps:** bump html-dom-parser from 5.1.8 to 7.0.0
+- **deps:** bump domhandler from 5.0.3 to 6.0.1
+- **tsconfig:** change build target from `es5` to `es2016`
 
 ### Build System
 
-* **deps:** bump domhandler from 5.0.3 to 6.0.1 ([#2163](https://github.com/remarkablemark/html-react-parser/issues/2163)) ([c3d3092](https://github.com/remarkablemark/html-react-parser/commit/c3d30926dc933650a217ea388cc3d76e36d09bd3))
-* **deps:** bump html-dom-parser from 5.1.8 to 7.0.0 ([#2177](https://github.com/remarkablemark/html-react-parser/issues/2177)) ([1ae59e6](https://github.com/remarkablemark/html-react-parser/commit/1ae59e6bd2e9980a95e23b53e341054e5b50cbe9))
-* **tsconfig:** change target from es5 to es2016 ([796f4de](https://github.com/remarkablemark/html-react-parser/commit/796f4de6c57363ad7744426d7dacdadc47d3e876))
+- **deps:** bump domhandler from 5.0.3 to 6.0.1 ([#2163](https://github.com/remarkablemark/html-react-parser/issues/2163)) ([c3d3092](https://github.com/remarkablemark/html-react-parser/commit/c3d30926dc933650a217ea388cc3d76e36d09bd3))
+- **deps:** bump html-dom-parser from 5.1.8 to 7.0.0 ([#2177](https://github.com/remarkablemark/html-react-parser/issues/2177)) ([1ae59e6](https://github.com/remarkablemark/html-react-parser/commit/1ae59e6bd2e9980a95e23b53e341054e5b50cbe9))
+- **tsconfig:** change target from es5 to es2016 ([796f4de](https://github.com/remarkablemark/html-react-parser/commit/796f4de6c57363ad7744426d7dacdadc47d3e876))
 
 ## [5.2.17](https://github.com/remarkablemark/html-react-parser/compare/v5.2.16...v5.2.17) (2026-02-07)
 
-
 ### Bug Fixes
 
-* **deps:** bump html-dom-parser from 5.1.7 to 5.1.8 ([#2113](https://github.com/remarkablemark/html-react-parser/issues/2113)) ([c53a612](https://github.com/remarkablemark/html-react-parser/commit/c53a612fe5f683c09b54f8fae74470933ee93fb8))
+- **deps:** bump html-dom-parser from 5.1.7 to 5.1.8 ([#2113](https://github.com/remarkablemark/html-react-parser/issues/2113)) ([c53a612](https://github.com/remarkablemark/html-react-parser/commit/c53a612fe5f683c09b54f8fae74470933ee93fb8))
 
 ## [5.2.16](https://github.com/remarkablemark/html-react-parser/compare/v5.2.15...v5.2.16) (2026-02-03)
 
-
 ### Build System
 
-* **deps:** bump html-dom-parser from 5.1.4 to 5.1.7 ([#2100](https://github.com/remarkablemark/html-react-parser/issues/2100)) ([461624b](https://github.com/remarkablemark/html-react-parser/commit/461624b1bf9907f9d26c6bb8f6f95669152b0988))
+- **deps:** bump html-dom-parser from 5.1.4 to 5.1.7 ([#2100](https://github.com/remarkablemark/html-react-parser/issues/2100)) ([461624b](https://github.com/remarkablemark/html-react-parser/commit/461624b1bf9907f9d26c6bb8f6f95669152b0988))
 
 ## [5.2.15](https://github.com/remarkablemark/html-react-parser/compare/v5.2.14...v5.2.15) (2026-01-31)
 
-
 ### Bug Fixes
 
-* **esm:** set explicit file extension for `./lib/utilities` ([d8fd0c5](https://github.com/remarkablemark/html-react-parser/commit/d8fd0c51665fa6698fcbe42a18deffe68bdf1dbe))
+- **esm:** set explicit file extension for `./lib/utilities` ([d8fd0c5](https://github.com/remarkablemark/html-react-parser/commit/d8fd0c51665fa6698fcbe42a18deffe68bdf1dbe))
 
 ## [5.2.14](https://github.com/remarkablemark/html-react-parser/compare/v5.2.13...v5.2.14) (2026-01-28)
 
-
 ### Reverts
 
-* downgrade html-dom-parser from 5.1.5 to 5.1.4 ([#2093](https://github.com/remarkablemark/html-react-parser/issues/2093)) ([994cf93](https://github.com/remarkablemark/html-react-parser/commit/994cf93fe6aff14bddfb84d2ae66e5295fa6e724))
+- downgrade html-dom-parser from 5.1.5 to 5.1.4 ([#2093](https://github.com/remarkablemark/html-react-parser/issues/2093)) ([994cf93](https://github.com/remarkablemark/html-react-parser/commit/994cf93fe6aff14bddfb84d2ae66e5295fa6e724))
 
 ## [5.2.13](https://github.com/remarkablemark/html-react-parser/compare/v5.2.12...v5.2.13) (2026-01-27)
 
-
 ### Build System
 
-* **deps:** bump html-dom-parser from 5.1.4 to 5.1.5 ([#2088](https://github.com/remarkablemark/html-react-parser/issues/2088)) ([b8ad6e0](https://github.com/remarkablemark/html-react-parser/commit/b8ad6e0dbcb6a3d13cba2bbf4243a380fed19e94))
+- **deps:** bump html-dom-parser from 5.1.4 to 5.1.5 ([#2088](https://github.com/remarkablemark/html-react-parser/issues/2088)) ([b8ad6e0](https://github.com/remarkablemark/html-react-parser/commit/b8ad6e0dbcb6a3d13cba2bbf4243a380fed19e94))
 
 ## [5.2.12](https://github.com/remarkablemark/html-react-parser/compare/v5.2.11...v5.2.12) (2026-01-23)
 
