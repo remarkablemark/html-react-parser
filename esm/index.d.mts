@@ -1,7 +1,10 @@
-import HTMLReactParser from '../lib/index.js';
+import type { domToReact, HTMLReactParserOptions } from '../lib/index.js';
 
 export * from '../lib/index.js';
 
-// @ts-expect-error Property 'default' exists on type
-export default (HTMLReactParser.default as typeof HTMLReactParser) ??
-  HTMLReactParser;
+declare function HTMLReactParser(
+  html: string,
+  options?: HTMLReactParserOptions,
+): ReturnType<typeof domToReact>;
+
+export default HTMLReactParser;
