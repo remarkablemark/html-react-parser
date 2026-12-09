@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.12](https://github.com/remarkablemark/html-react-parser/compare/v6.1.11...v6.1.12) (2026-12-09)
+
+
+### Build System
+
+* **deps:** bump html-dom-parser from 8.0.2 to 8.1.0 ([#2516](https://github.com/remarkablemark/html-react-parser/issues/2516)) ([7782ce7](https://github.com/remarkablemark/html-react-parser/commit/7782ce720554f9757d12c1d22a98b78cc04c9244))
+
 ## [6.1.11](https://github.com/remarkablemark/html-react-parser/compare/v6.1.10...v6.1.11) (2026-12-08)
 
 ### Bug Fixes
