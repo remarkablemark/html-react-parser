@@ -1,5 +1,6 @@
 import * as domhandler from 'domhandler';
 import type { Element } from 'html-dom-parser';
+import type { ReactElement } from 'react';
 
 import * as HTMLReactParser from '../src';
 import parse from '../src';
@@ -64,6 +65,14 @@ describe('HTMLReactParser', () => {
     'foo<p>\n\rbar</p>\r',
   ])('parses HTML with newlines', (html) => {
     expect(parse(html)).toMatchSnapshot();
+  });
+
+  it.each([
+    '<div dangerouslySetInnerHTML="<b>x</b>"></div>',
+    '<div dangerouslySetInnerHTML="<b>x</b>">foo</div>',
+  ])('does not set dangerouslySetInnerHTML from an attribute: %s', (input) => {
+    expect(() => render(parse(input) as ReactElement)).not.toThrow();
+    expect(render(parse(input) as ReactElement)).not.toContain('<b>');
   });
 
   it('parses single HTML element', () => {

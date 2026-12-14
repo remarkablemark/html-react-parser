@@ -42,6 +42,12 @@ it.each(['button', 'data', 'li', 'meter', 'option', 'progress', 'param'])(
   },
 );
 
+it('ignores dangerouslySetInnerHTML attribute', () => {
+  expect(
+    attributesToProps({ dangerouslysetinnerhtml: 'foo', id: 'bar' }, 'div'),
+  ).toEqual({ id: 'bar' });
+});
+
 describe('attributesToProps with HTML attribute', () => {
   it('converts attributes to React props', () => {
     const attributes = {
