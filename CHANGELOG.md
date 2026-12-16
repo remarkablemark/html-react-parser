@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.13](https://github.com/remarkablemark/html-react-parser/compare/v6.1.12...v6.1.13) (2026-12-16)
+
+
+### Bug Fixes
+
+* **attributes-to-props:** ignore dangerouslySetInnerHTML attribute ([#2524](https://github.com/remarkablemark/html-react-parser/issues/2524)) ([acc6ecd](https://github.com/remarkablemark/html-react-parser/commit/acc6ecdeec8813363146ec7cfc8324b9bfbd285a))
+
 ## [6.1.12](https://github.com/remarkablemark/html-react-parser/compare/v6.1.11...v6.1.12) (2026-12-09)
 
 
