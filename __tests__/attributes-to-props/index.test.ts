@@ -42,6 +42,17 @@ it.each(['button', 'data', 'li', 'meter', 'option', 'progress', 'param'])(
   },
 );
 
+it.each(['', 'true', 'false'])(
+  'converts inert="%s" to inert="inert"',
+  (inert) => {
+    expect(attributesToProps({ inert })).toEqual({ inert: 'inert' });
+  },
+);
+
+it('converts uppercase inert attribute', () => {
+  expect(attributesToProps({ INERT: '' })).toEqual({ INERT: 'inert' });
+});
+
 it('ignores dangerouslySetInnerHTML attribute', () => {
   expect(
     attributesToProps({ dangerouslysetinnerhtml: 'foo', id: 'bar' }, 'div'),

@@ -74,6 +74,11 @@ describe('HTMLReactParser', () => {
     expect(render(parse(input) as React.ReactElement)).not.toContain('<b>');
   });
 
+  it('keeps the inert attribute', () => {
+    const input = '<div inert=""><button>foo</button></div>';
+    expect(render(parse(input) as React.ReactElement)).toBe(input);
+  });
+
   it('parses single HTML element', () => {
     expect(parse(html.single)).toMatchSnapshot();
   });

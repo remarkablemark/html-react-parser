@@ -110,7 +110,10 @@ export default function attributesToProps(
 
     // preserve custom attribute if React >=16
     if (PRESERVE_CUSTOM_ATTRIBUTES) {
-      props[attributeName] = attributeValue;
+      // in HTML, any value turns `inert` on, but React >=19 and Preact in the
+      // browser read an empty string as false, and React 16 to 18 drop `true`
+      props[attributeName] =
+        attributeNameLowerCased === 'inert' ? 'inert' : attributeValue;
     }
   }
 
