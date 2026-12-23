@@ -44,6 +44,13 @@ describe('HTMLReactParser', () => {
     expect(parse('')).toEqual([]);
   });
 
+  it.each([
+    ['<div inert></div>', '<div inert=""></div>'],
+    ['<iframe credentialless></iframe>', '<iframe credentialless=""></iframe>'],
+  ])('keeps boolean attribute when rendering %p', (html, expected) => {
+    expect(render(parse(html) as React.ReactElement)).toBe(expected);
+  });
+
   it.each(['a', 'text'])('parses string', (text) => {
     expect(parse(text)).toBe(text);
   });

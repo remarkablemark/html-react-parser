@@ -339,6 +339,20 @@ describe('attributesToProps with style attribute', () => {
 });
 
 describe('attributesToProps with custom attribute', () => {
+  // React >=19 drops these attributes when the value is an empty string
+  it.each(['credentialless', 'inert'])(
+    'converts empty boolean attribute %p to its name',
+    (attributeName) => {
+      expect(attributesToProps({ [attributeName]: '' })).toEqual({
+        [attributeName]: attributeName,
+      });
+    },
+  );
+
+  it('keeps the value of a boolean attribute that is not empty', () => {
+    expect(attributesToProps({ inert: 'true' })).toEqual({ inert: 'true' });
+  });
+
   it('converts attributes named after Object properties', () => {
     const attributes = {
       __defineGetter__: '',

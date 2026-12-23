@@ -23,6 +23,9 @@ const valueOnlyInputs = {
   submit: true,
 } as const;
 
+// React >=19 treats an empty string as `false` for these boolean attributes
+const EMPTY_AS_FALSE_ATTRIBUTES = new Set(['credentialless', 'inert']);
+
 export type ValueOnlyInputsKeys = keyof typeof valueOnlyInputs;
 
 export type Attributes = Record<PropertyKey, string>;
@@ -110,7 +113,12 @@ export default function attributesToProps(
 
     // preserve custom attribute if React >=16
     if (PRESERVE_CUSTOM_ATTRIBUTES) {
-      props[attributeName] = attributeValue;
+      // use the name as the value (e.g., `inert="inert"`) since it keeps the
+      // attribute in all React versions
+      props[attributeName] =
+        attributeValue === '' && EMPTY_AS_FALSE_ATTRIBUTES.has(attributeName)
+          ? attributeName
+          : attributeValue;
     }
   }
 
