@@ -6,7 +6,11 @@ import {
   possibleStandardNames,
 } from 'react-property';
 
-import { PRESERVE_CUSTOM_ATTRIBUTES, setStyleProp } from './utilities';
+import {
+  INERT_IS_BOOLEAN,
+  PRESERVE_CUSTOM_ATTRIBUTES,
+  setStyleProp,
+} from './utilities';
 
 // https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components
 // https://developer.mozilla.org/docs/Web/HTML/Attributes
@@ -105,6 +109,12 @@ export default function attributesToProps(
           }
           break;
       }
+      continue;
+    }
+
+    // boolean attribute that's missing from `react-property`
+    if (INERT_IS_BOOLEAN && attributeNameLowerCased === 'inert') {
+      props.inert = true;
       continue;
     }
 

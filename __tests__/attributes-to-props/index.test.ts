@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
 import attributesToProps, {
   type Attributes,
 } from '../../src/attributes-to-props';
@@ -336,6 +339,14 @@ describe('attributesToProps with style attribute', () => {
       }
     `);
   });
+});
+
+it.each(['', 'inert', 'true'])('converts inert="%s" to true', (inert) => {
+  const props = attributesToProps({ inert });
+  expect(props).toEqual({ inert: true });
+  expect(renderToStaticMarkup(createElement('div', props))).toBe(
+    '<div inert=""></div>',
+  );
 });
 
 describe('attributesToProps with custom attribute', () => {

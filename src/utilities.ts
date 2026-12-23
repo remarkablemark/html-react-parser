@@ -80,6 +80,14 @@ export function setStyleProp(style: string, props: Props): void {
 export const PRESERVE_CUSTOM_ATTRIBUTES = Number(version.split('.')[0]) >= 16;
 
 /**
+ * React >=19 treats `inert` as a boolean (an empty string is `false`), whereas
+ * older versions only render it when it's a string.
+ *
+ * @see https://github.com/facebook/react/pull/24730
+ */
+export const INERT_IS_BOOLEAN = Number(version.split('.')[0]) >= 19;
+
+/**
  * @see https://github.com/facebook/react/blob/cae635054e17a6f107a39d328649137b83f25972/packages/react-dom/src/client/validateDOMNesting.js#L213
  */
 export const ELEMENTS_WITH_NO_TEXT_CHILDREN = new Set([
