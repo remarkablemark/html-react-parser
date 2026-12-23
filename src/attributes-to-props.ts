@@ -65,9 +65,13 @@ export default function attributesToProps(
     const attributeNameLowerCased = attributeName.toLowerCase();
     let propName = getPropName(attributeNameLowerCased);
 
-    // `dangerouslySetInnerHTML` must be an object so it cannot come from
-    // an HTML attribute (React throws if it's a string)
-    if (propName === 'dangerouslySetInnerHTML') {
+    // `dangerouslySetInnerHTML` must be an object and `ref` must be an object or
+    // function so they cannot come from an HTML attribute (React throws if
+    // they're a string)
+    if (
+      propName === 'dangerouslySetInnerHTML' ||
+      attributeNameLowerCased === 'ref'
+    ) {
       continue;
     }
 

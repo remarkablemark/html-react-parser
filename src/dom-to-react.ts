@@ -101,8 +101,7 @@ export default function domToReact(
     let props: Props = {};
 
     if (skipAttributesToProps(element)) {
-      setStyleProp(element.attribs.style, element.attribs);
-      props = element.attribs;
+      props = getCustomComponentProps(element.attribs);
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     } else if (element.attribs) {
       props = attributesToProps(element.attribs, element.name);
@@ -155,6 +154,32 @@ export default function domToReact(
   }
 
   return reactElements.length === 1 ? reactElements[0] : reactElements;
+}
+
+/**
+ * Gets props for a custom component. Attributes are kept as is except for:
+ *
+ * - `style`, which is converted to an object
+ * - `dangerouslySetInnerHTML` and `ref`, which are skipped because React throws
+ *   if they're a string
+ *
+ * @param attributes - DOM attributes.
+ * @returns - React props.
+ */
+function getCustomComponentProps(attributes: Element['attribs']): Props {
+  const props: Props = {};
+
+  for (const attributeName in attributes) {
+    if (
+      attributeName !== 'dangerouslySetInnerHTML' &&
+      attributeName !== 'ref'
+    ) {
+      props[attributeName] = attributes[attributeName];
+    }
+  }
+
+  setStyleProp(attributes.style, props);
+  return props;
 }
 
 function normalizeDOMNodes(nodes: DOMNode[]): void {

@@ -89,6 +89,28 @@ describe('domToReact', () => {
   });
 });
 
+describe('custom element with reserved attributes', () => {
+  it.each(['ref', 'dangerouslySetInnerHTML'])('skips %s', (attributeName) => {
+    const nodes = htmlToDOM(
+      `<custom-element ${attributeName}="foo" class="bar"></custom-element>`,
+      { lowerCaseAttributeNames: false },
+    );
+    const reactElement = domToReact(nodes) as React.JSX.Element;
+    expect(reactElement.props).toEqual({ class: 'bar' });
+    expect(render(reactElement)).toBe(
+      '<custom-element class="bar"></custom-element>',
+    );
+  });
+
+  it('does not mutate attributes', () => {
+    const nodes = htmlToDOM(
+      '<custom-element style="color: red"></custom-element><br>',
+    );
+    domToReact(nodes);
+    expect(nodes[0]).toHaveProperty('attribs', { style: 'color: red' });
+  });
+});
+
 describe('library option', () => {
   let react: typeof React;
   let preact: typeof Preact;

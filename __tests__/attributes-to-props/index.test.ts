@@ -283,6 +283,12 @@ describe('attributesToProps with SVG attribute', () => {
   });
 });
 
+it.each(['ref', 'REF'])('skips %s attribute', (attributeName) => {
+  expect(attributesToProps({ [attributeName]: 'foo', id: 'bar' })).toEqual({
+    id: 'bar',
+  });
+});
+
 describe('attributesToProps with style attribute', () => {
   const propsEmptyStyle = { style: {} };
 
