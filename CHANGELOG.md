@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.14](https://github.com/remarkablemark/html-react-parser/compare/v6.1.13...v6.1.14) (2026-12-25)
+
+
+### Bug Fixes
+
+* **attributes-to-props:** keep HTML attributes `inert` and `credentialless` ([#2544](https://github.com/remarkablemark/html-react-parser/issues/2544)) ([b1fa482](https://github.com/remarkablemark/html-react-parser/commit/b1fa4827f9a7288adcc69c21cb1c166f04767741)), refs [#2536](https://github.com/remarkablemark/html-react-parser/issues/2536) [#2538](https://github.com/remarkablemark/html-react-parser/issues/2538) [#2541](https://github.com/remarkablemark/html-react-parser/issues/2541)
+
 ## [6.1.13](https://github.com/remarkablemark/html-react-parser/compare/v6.1.12...v6.1.13) (2026-12-16)
 
 
