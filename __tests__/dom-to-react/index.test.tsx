@@ -123,6 +123,49 @@ describe('library option', () => {
     expect(parsedElement).toEqual(preactElement);
   });
 });
+describe('custom element with boolean attributes', () => {
+  it.each(['hidden', 'inert', 'autofocus', 'disabled'])(
+    'converts empty %s to true',
+    (attributeName) => {
+      const reactElement = domToReact(
+        htmlToDOM(`<custom-element ${attributeName}></custom-element>`),
+      ) as React.JSX.Element;
+      expect(reactElement.props).toEqual({ [attributeName]: true });
+      expect(render(reactElement)).toBe(
+        `<custom-element ${attributeName}=""></custom-element>`,
+      );
+    },
+  );
+
+  it('converts customized built-in element', () => {
+    const reactElement = domToReact(
+      htmlToDOM('<input is="custom-input" hidden inert required readonly>'),
+    ) as React.JSX.Element;
+    expect(reactElement.props).toEqual({
+      is: 'custom-input',
+      hidden: true,
+      inert: true,
+      required: true,
+      readonly: '',
+    });
+  });
+
+  it.each([
+    ['hidden', 'until-found'],
+    ['checked', ''],
+    ['selected', ''],
+    ['title', ''],
+    ['open-on-load', ''],
+    ['constructor', ''],
+  ])('does not convert %s="%s"', (attributeName, value) => {
+    const reactElement = domToReact(
+      htmlToDOM(
+        `<custom-element ${attributeName}="${value}"></custom-element>`,
+      ),
+    ) as React.JSX.Element;
+    expect(reactElement.props).toEqual({ [attributeName]: value });
+  });
+});
 
 describe('replace option', () => {
   it.each([undefined, null, 0, 1, true, false, {}])(

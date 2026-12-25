@@ -1,5 +1,10 @@
 import type { Element } from 'html-dom-parser';
 import { version } from 'react';
+import {
+  BOOLEAN,
+  getPropertyInfo,
+  possibleStandardNames,
+} from 'react-property';
 import StyleToJS from 'style-to-js';
 
 import type { Props } from './attributes-to-props';
@@ -113,3 +118,46 @@ export const canTextBeChildOfNode = (node: Element) =>
  * @returns - The input argument `arg`.
  */
 export const returnFirstArg = <T>(arg: T): T => arg;
+
+/**
+ * React >=19 assigns props of a custom element to its DOM properties.
+ *
+ * @see https://react.dev/blog/2024/12/05/react-19#support-for-custom-elements
+ */
+export const CUSTOM_ELEMENT_PROPERTIES = Number(version.split('.')[0]) >= 19;
+
+/**
+ * Checks if React >=19 renders an attribute only when it's `true` instead of `''`.
+ *
+ * @param attributeName - Attribute name.
+ * @param tagName - Tag name.
+ * @returns - Whether the attribute is boolean.
+ */
+export function isBooleanAttribute(
+  attributeName: string,
+  tagName: string,
+): boolean {
+  const name = attributeName.toLowerCase();
+
+  // React controls the state of these with other props or elements
+  if (name === 'checked' || name === 'selected') {
+    return false;
+  }
+
+  // a customized built-in element (e.g., `<input is="custom-input">`) is treated
+  // like any other built-in element, for which `readonly` is not a known prop
+  // (it's `readOnly`) and `true` would be dropped
+  if (
+    !tagName.includes('-') &&
+    possibleStandardNames[name] !== attributeName &&
+    attributeName !== 'inert'
+  ) {
+    return false;
+  }
+
+  const propertyInfo = getPropertyInfo(possibleStandardNames[name]) as {
+    type: number;
+  } | null;
+  // `inert` is missing from `react-property`
+  return name === 'inert' || propertyInfo?.type === BOOLEAN;
+}
