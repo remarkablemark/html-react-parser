@@ -8,9 +8,9 @@ exports[`HTMLReactParser > escapes tags inside of <title> 1`] = `
 
 exports[`HTMLReactParser > parses HTML with attribute: <div inert><button>Inactive button</button></div> 1`] = `"<div inert=""><button>Inactive button</button></div>"`;
 
-exports[`HTMLReactParser > parses HTML with attribute: <div popover="manual">Menu</div> 1`] = `"<div>Menu</div>"`;
+exports[`HTMLReactParser > parses HTML with attribute: <div popover="manual">Menu</div> 1`] = `"<div popover="manual">Menu</div>"`;
 
-exports[`HTMLReactParser > parses HTML with attribute: <div popover>Popover content</div> 1`] = `"<div>Popover content</div>"`;
+exports[`HTMLReactParser > parses HTML with attribute: <div popover>Popover content</div> 1`] = `"<div popover="">Popover content</div>"`;
 
 exports[`HTMLReactParser > parses HTML with attribute: <iframe credentialless></iframe> 1`] = `"<iframe credentialless=""></iframe>"`;
 
