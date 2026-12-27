@@ -126,7 +126,7 @@ describe('library option', () => {
 
 describe('replace option', () => {
   it.each([undefined, null, 0, 1, true, false, {}])(
-    'does not replace for invalid return value %p',
+    'does not replace for invalid return value %s',
     (value) => {
       const reactElement = domToReact(htmlToDOM('<br>'), {
         replace: () => value,

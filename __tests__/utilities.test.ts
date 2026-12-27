@@ -41,7 +41,7 @@ describe('PRESERVE_CUSTOM_ATTRIBUTES', () => {
 
 describe('setStyleProp', () => {
   it.each([undefined, null] as unknown as string[])(
-    'does not set props.style when style=%p',
+    'does not set props.style when style=%s',
     (style) => {
       const props = {};
       expect(setStyleProp(style, props)).toBe(undefined);

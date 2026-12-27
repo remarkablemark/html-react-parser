@@ -213,7 +213,7 @@ describe('attributesToProps with HTML attribute', () => {
   it.each([
     [{ download: '' }, { download: true }],
     [{ download: 'filename' }, { download: 'filename' }],
-  ])('converts overloaded boolean attribute: %p', (attributes, props) => {
+  ])('converts overloaded boolean attribute: %s', (attributes, props) => {
     expect(attributesToProps(attributes)).toEqual(props);
   });
 
@@ -311,7 +311,7 @@ describe('attributesToProps with style attribute', () => {
     expect(attributesToProps({ style })).toEqual(propsEmptyStyle);
   });
 
-  it.each(['', ' '])('parses %p to empty style object', (style) => {
+  it.each(['', ' '])('parses %s to empty style object', (style) => {
     expect(attributesToProps({ style })).toEqual(propsEmptyStyle);
   });
 

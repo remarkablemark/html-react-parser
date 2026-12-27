@@ -12,7 +12,7 @@ describe('module', () => {
   });
 
   it.each(['default', 'attributesToProps', 'domToReact', 'htmlToDOM'] as const)(
-    'exports %p',
+    'exports %s',
     (key) => {
       expect(HTMLReactParser[key]).toBeInstanceOf(Function);
     },
@@ -32,7 +32,7 @@ describe('module', () => {
 describe('HTMLReactParser', () => {
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   it.each([undefined, null, {}, [], true, false, 0, 1, () => {}, new Date()])(
-    'throws error for value: %p',
+    'throws error for value: %s',
     (value) => {
       expect(() => {
         parse(value as string);
@@ -49,7 +49,7 @@ describe('HTMLReactParser', () => {
   });
 
   it.each(['\n', '\r', '\n\r', 'foo\nbar', 'foo\rbar', 'foo\n\rbar\r'])(
-    'parses string with newlines %p',
+    'parses string with newlines %s',
     (text) => {
       expect(parse(text)).toBe(text);
     },
@@ -69,9 +69,23 @@ describe('HTMLReactParser', () => {
   it.each([
     '<div dangerouslySetInnerHTML="<b>x</b>"></div>',
     '<div dangerouslySetInnerHTML="<b>x</b>">foo</div>',
-  ])('does not set dangerouslySetInnerHTML from an attribute: %s', (input) => {
-    expect(() => render(parse(input) as React.ReactElement)).not.toThrow();
-    expect(render(parse(input) as React.ReactElement)).not.toContain('<b>');
+  ])('skips attribute dangerouslySetInnerHTML', (html) => {
+    expect(() => render(parse(html) as React.ReactElement)).not.toThrow();
+    expect(render(parse(html) as React.ReactElement)).not.toContain('<b>');
+  });
+
+  it.each([
+    // credentialless
+    '<iframe credentialless></iframe>',
+
+    // inert
+    '<div inert><button>Inactive button</button></div>',
+
+    // popover
+    '<div popover="manual">Menu</div>',
+    '<div popover>Popover content</div>',
+  ])('parses HTML with attribute: %s', (html) => {
+    expect(render(parse(html) as React.ReactElement)).toMatchSnapshot();
   });
 
   it('parses single HTML element', () => {
@@ -246,7 +260,7 @@ describe('htmlparser2 option', () => {
 
 describe('styles', () => {
   it.each(['style', 'STYLE', 'StYlE'])(
-    'renders an element with a %s attribute',
+    'renders element with attribute name: %s',
     (attributeName) => {
       const html = `<p ${attributeName}="color: red; font-size: 12px">Hello</p>`;
       expect(render(parse(html) as React.JSX.Element)).toBe(
