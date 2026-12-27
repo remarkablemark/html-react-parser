@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.15](https://github.com/remarkablemark/html-react-parser/compare/v6.1.14...v6.1.15) (2026-12-27)
+
+
+### Bug Fixes
+
+* bump react-property from 2.1.1 to 2.1.2 and render `popover` attribute ([#2546](https://github.com/remarkablemark/html-react-parser/issues/2546)) ([f80393a](https://github.com/remarkablemark/html-react-parser/commit/f80393a2ac907df1028cde06b35d7841d49bbe62))
+
 ## [6.1.14](https://github.com/remarkablemark/html-react-parser/compare/v6.1.13...v6.1.14) (2026-12-25)
 
 
