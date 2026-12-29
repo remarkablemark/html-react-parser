@@ -230,6 +230,26 @@ describe('attributesToProps with HTML attribute', () => {
       { value: 'foo', type: 'reset' },
       { value: 'foo', type: 'reset' },
     ],
+    [
+      { value: 'foo', TYPE: 'submit' },
+      { value: 'foo', type: 'submit' },
+    ],
+    [
+      { value: 'foo', type: 'SUBMIT' },
+      { value: 'foo', type: 'SUBMIT' },
+    ],
+    [
+      { value: 'foo', Type: 'RESET' },
+      { value: 'foo', type: 'RESET' },
+    ],
+    [
+      { value: 'foo', type: 'toString' },
+      { defaultValue: 'foo', type: 'toString' },
+    ],
+    [
+      { value: 'foo', type: 'constructor' },
+      { defaultValue: 'foo', type: 'constructor' },
+    ],
   ])(
     'converts form attribute to uncontrolled component property',
     (attributes, props) => {

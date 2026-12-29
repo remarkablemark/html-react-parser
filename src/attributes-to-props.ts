@@ -48,9 +48,20 @@ export default function attributesToProps(
 ): Props {
   const props: Props = {};
 
-  const isInputValueOnly = Boolean(
-    attributes.type && valueOnlyInputs[attributes.type as ValueOnlyInputsKeys],
-  );
+  let inputType: string | undefined;
+  for (const attributeName in attributes) {
+    if (attributeName.toLowerCase() === 'type') {
+      inputType = attributes[attributeName];
+      break;
+    }
+  }
+
+  const isInputValueOnly =
+    typeof inputType === 'string' &&
+    Object.prototype.hasOwnProperty.call(
+      valueOnlyInputs,
+      inputType.toLowerCase(),
+    );
 
   for (const attributeName in attributes) {
     const attributeValue = attributes[attributeName];
