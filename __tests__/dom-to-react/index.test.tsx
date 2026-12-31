@@ -222,3 +222,38 @@ describe('domToReact', () => {
     });
   });
 });
+
+describe('CDATA', () => {
+  const parse = (xml: string) =>
+    render(domToReact(htmlToDOM(xml, { xmlMode: true })) as React.JSX.Element);
+
+  it.each([
+    [
+      '<svg><text><![CDATA[a < b]]></text></svg>',
+      '<svg><text>a &lt; b</text></svg>',
+    ],
+    [
+      '<svg><text>a <![CDATA[b]]> c</text></svg>',
+      '<svg><text>a b c</text></svg>',
+    ],
+    ['<svg><text><![CDATA[]]></text></svg>', '<svg><text></text></svg>'],
+    ['<style><![CDATA[a > b {}]]></style>', '<style>a > b {}</style>'],
+    [
+      '<style>a {}<![CDATA[a > b {}]]>c {}</style>',
+      '<style>a {}a > b {}c {}</style>',
+    ],
+    [
+      '<style><!-- d --><![CDATA[a > b {}]]></style>',
+      '<style>a > b {}</style>',
+    ],
+    ['<title><![CDATA[a]]>b</title>', '<title>ab</title>'],
+    [
+      '<table><![CDATA[ ]]><tr><td>a</td></tr></table>',
+      '<table><tr><td>a</td></tr></table>',
+    ],
+    ['<script><![CDATA[a && b]]></script>', '<script>a && b</script>'],
+    ['<textarea><![CDATA[a < b]]></textarea>', '<textarea>a &lt; b</textarea>'],
+  ])('converts %s', (xml, expected) => {
+    expect(parse(xml)).toBe(expected);
+  });
+});
