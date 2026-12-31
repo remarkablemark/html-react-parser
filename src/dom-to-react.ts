@@ -14,6 +14,8 @@ import attributesToProps from './attributes-to-props';
 import type { HTMLReactParserOptions } from './types';
 import {
   canTextBeChildOfNode,
+  CUSTOM_ELEMENT_PROPERTIES,
+  isBooleanAttribute,
   isCustomComponent,
   PRESERVE_CUSTOM_ATTRIBUTES,
   returnFirstArg,
@@ -108,6 +110,10 @@ export default function domToReact(
       props = attributesToProps(element.attribs, element.name);
     }
 
+    if (CUSTOM_ELEMENT_PROPERTIES && skipAttributesToProps(element)) {
+      props = convertEmptyBooleanAttributes(props, element.name);
+    }
+
     let children: ReturnType<typeof domToReact> | undefined;
 
     switch (node.type) {
@@ -174,6 +180,28 @@ function normalizeDOMNodes(nodes: DOMNode[]): void {
         break;
     }
   }
+}
+
+/**
+ * Converts boolean attributes of a custom element from `''` to `true`.
+ *
+ * React >=19 assigns props to DOM properties of a custom element, and
+ * `element.hidden = ''` is the same as `element.hidden = false`.
+ *
+ * @param props - Props.
+ * @param tagName - Tag name.
+ * @returns - Props with converted boolean attributes.
+ */
+function convertEmptyBooleanAttributes(props: Props, tagName: string): Props {
+  const convertedProps: Props = { ...props };
+
+  for (const name in props) {
+    if (props[name] === '' && isBooleanAttribute(name, tagName)) {
+      convertedProps[name] = true;
+    }
+  }
+
+  return convertedProps;
 }
 
 /**
