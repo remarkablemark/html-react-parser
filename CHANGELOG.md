@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.1.16](https://github.com/remarkablemark/html-react-parser/compare/v6.1.15...v6.1.16) (2026-12-31)
+
+
+### Bug Fixes
+
+* **attributes-to-props:** match input type case-insensitively and check own properties ([#2551](https://github.com/remarkablemark/html-react-parser/issues/2551)) ([6ad9d99](https://github.com/remarkablemark/html-react-parser/commit/6ad9d9908626ea59aaae1fac2d859782775313df))
+
+
+### Build System
+
+* **deps:** bump html-dom-parser from 8.1.0 to 8.1.2 ([#2550](https://github.com/remarkablemark/html-react-parser/issues/2550)) ([0f1b810](https://github.com/remarkablemark/html-react-parser/commit/0f1b81052c0d82f9ebc720238804906c2ca10f20))
+
 ## [6.1.15](https://github.com/remarkablemark/html-react-parser/compare/v6.1.14...v6.1.15) (2026-12-27)
 
 
